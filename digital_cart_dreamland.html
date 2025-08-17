@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوتنامه رویایی عروسی | سارا و علی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* === Base Styles === */
+        :root {
+            --gold: #FFD700;
+            --soft-pink: #FFB6C1;
+            --deep-purple: #9370DB;
+            --moonlight: #E6E6FA;
+            --dark-blue: #191970;
+            --ivory: #FFFFF0;
+            --rose-gold: #B76E79;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Scheherazade New', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000428, #004e92);
+            color: white;
+            overflow-x: hidden;
+            perspective: 1000px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* === Floating Elements & Stars === */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        /* === Dreamy Card Container === */
+        .dreamland-card {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--gold);
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+
+        /* === Header with Moon & Stars === */
+        .header {
+            background: linear-gradient(135deg, var(--deep-purple), var(--dark-blue));
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex: 0 0 auto;
+        }
+
+        .moon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            background: var(--moonlight);
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--moonlight);
+            z-index: 1;
+        }
+
+        /* === Couple Names (Glowing Text) === */
+        .couple-names {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            animation: glow 2s infinite alternate;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 2px;
+        }
+
+        .wedding-date {
+            font-size: 1.5rem;
+            color: var(--moonlight);
+            text-shadow: 0 0 10px rgba(230, 230, 250, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px var(--gold); }
+            to { text-shadow: 0 0 25px var(--gold); }
+        }
+
+        /* === Main Content (Fairy-tale Style) === */
+        .content {
+            padding: 40px;
+            position: relative;
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .section-title i {
+            margin-left: 10px;
+        }
+
+        .section-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--ivory);
+        }
+
+        .details-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .details-item i {
+            margin-left: 10px;
+            color: var(--rose-gold);
+            font-size: 1.3rem;
+        }
+
+        /* === Interactive Map Buttons === */
+        .map-section {
+            grid-column: span 2;
+            text-align: center;
+        }
+
+        .map-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .map-btn i {
+            margin-left: 8px;
+            font-size: 1.3rem;
+        }
+
+        /* === Floating Flowers & Magic Dust === */
+        .floating-flower {
+            position: absolute;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        /* === Footer with RSVP Button === */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(147, 112, 219, 0.3), rgba(25, 25, 112, 0.3));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rsvp-btn {
+            background: linear-gradient(135deg, var(--soft-pink), var(--rose-gold));
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 5px 20px rgba(183, 110, 121, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(183, 110, 121, 0.6);
+        }
+
+        .rsvp-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .rsvp-btn:hover::before {
+            left: 100%;
+        }
+
+        /* === Music Player (Optional) === */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .music-player:hover {
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .music-player i {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        /* === Responsive Design === */
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+
+            .map-section {
+                grid-column: span 1;
+            }
+
+            .couple-names {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .map-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .map-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Stars (Dynamically Generated) -->
+    <div id="stars-container"></div>
+
+    <!-- Dreamland Wedding Card -->
+    <div class="dreamland-card" id="card">
+        <div class="header">
+            <div class="moon"></div>
+            <h1 class="couple-names">سارا و علی</h1>
+            <p class="wedding-date">۲۶ مرداد ۱۴۰۴ | ساعت ۱۸:۰۰</p>
+
+            <!-- Floating Flowers -->
+            <img src="https://cdn-icons-png.flaticon.com/512/3063/3063176.png" class="floating-flower" style="top: 10%; left: 5%; width: 50px; animation-delay: 0.5s;">
+            <img src="https://cdn-icons-png.flaticon.com/512/3063/3063188.png" class="floating-flower" style="bottom: 10%; right: 5%; width: 60px; animation-delay: 1.5s;">
+        </div>
+
+        <div class="content">
+            <!-- Wedding Sections -->
+            <div class="section" id="invitation">
+                <h2 class="section-title"><i class="fas fa-heart"></i> دعوت به جشن</h2>
+                <div class="section-content">
+                    <p>با افتخار و خوشحالی از شما دعوت می‌کنیم تا در جشن عروسی ما شرکت کنید و این لحظات خاطره‌انگیز را با ما سهیم شوید.</p>
+                </div>
+            </div>
+
+            <div class="section" id="details">
+                <h2 class="section-title"><i class="fas fa-calendar-alt"></i> زمان مراسم</h2>
+                <div class="section-content">
+                    <div class="details-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>شنبه ۲۶ مرداد ۱۴۰۴</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-clock"></i>
+                        <span>ساعت ۱۸:۰۰ بعدازظهر</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span>مدت مراسم: ۳ ساعت</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="location-info">
+                <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> مکان برگزاری</h2>
+                <div class="section-content">
+                    <div class="details-item">
+                        <i class="fas fa-hotel"></i>
+                        <span>هتل اسپیناس تهران</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-road"></i>
+                        <span>خیابان ولیعصر، نبش کوچه فلان</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-map-signs"></i>
+                        <span>سالن زرین، طبقه سوم</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="additional-info">
+                <h2 class="section-title"><i class="fas fa-info-circle"></i> اطلاعات تکمیلی</h2>
+                <div class="section-content">
+                    <div class="details-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>پذیرایی: شام کامل</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-music"></i>
+                        <span>موسیقی زنده</span>
+                    </div>
+                    <div class="details-item">
+                        <i class="fas fa-parking"></i>
+                        <span>پارکینگ اختصاصی</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section map-section" id="location">
+                <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> مسیر دسترسی</h2>
+                <p class="section-content">برای مشاهده مکان روی نقشه می‌توانید از سرویس‌های زیر استفاده کنید:</p>
+
+                <div class="map-buttons">
+                    <a href="#" class="map-btn" style="background: linear-gradient(135deg, #4e4376, #2b5876);" id="neshan-map">
+                        <i class="fas fa-map"></i> نشان
+                    </a>
+                    <a href="#" class="map-btn" style="background: linear-gradient(135deg, #4285F4, #34A853);" id="google-map">
+                        <i class="fab fa-google"></i> گوگل مپ
+                    </a>
+                    <a href="#" class="map-btn" style="background: linear-gradient(135deg, #33ccff, #0077cc);" id="waze-map">
+                        <i class="fab fa-waze"></i> ویز
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="rsvp-btn" id="rsvp-button">تأیید حضور خود را اعلام کنید</button>
+        </div>
+    </div>
+
+    <!-- Optional Music Player -->
+    <div class="music-player" id="music-toggle">
+        <i class="fas fa-music"></i>
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- === JavaScript Magic === -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create twinkling stars
+            const starsContainer = document.getElementById('stars-container');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 4}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+
+            // Animate sections on scroll
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => observer.observe(section));
+
+
+
+            // Map links (Espinas Hotel coordinates)
+            const latitude = 35.7468;
+            const longitude = 51.4125;
+
+            document.getElementById('neshan-map').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(`https://neshan.org/maps/@${latitude},${longitude},16z/search/هتل%20اسپیناس`);
+            });
+
+            document.getElementById('google-map').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(`https://www.google.com/maps/place/Espinas+Palace+Hotel/@${latitude},${longitude},17z`);
+            });
+
+            document.getElementById('waze-map').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(`https://www.waze.com/ul?ll=${latitude},${longitude}&navigate=yes`);
+            });
+
+            // RSVP Button
+            document.getElementById('rsvp-button').addEventListener('click', () => {
+                const name = prompt('لطفاً نام و نام خانوادگی خود را وارد کنید:');
+                if (name) {
+                    const guests = prompt(`سلام ${name} عزیز! چند نفر همراه شما خواهند بود؟`);
+                    if (guests !== null) {
+                        alert(`ممنون از تأیید حضور شما! ${name} عزیز، برای ${guests || '0'} نفر رزرو انجام شد.`);
+                    }
+                }
+            });
+
+            // Music toggle
+            const musicToggle = document.getElementById('music-toggle');
+            const bgMusic = document.getElementById('bg-music');
+            musicToggle.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    bgMusic.play();
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    bgMusic.pause();
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
